@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+  
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  <link rel="stylesheet" href="style.css" /> 
+    <!-- <link rel="stylesheet" href="styleMinimal.css" /> -->
+</head>
+
+<!-- commento questo blocco se non voglio la topbar in alto che appare e scompare -->
+<header id="topbar">
+  <div class="logo-container">
+    <img id="logo" src="streamline-logo.png" alt="Streamline News">
+    <h1>Streamline News</h1>
+  </div>
+</header>
+
+<body>
+  <div id="container">
+    <img style="width:8em" src="streamline-logo.png" alt="Streamline News">
+    <h1>Streamline News </h1>
+    <h2>notizie fresche. sempre!</h2>
+  </div>
+  <div id="app">
+    <section id="searchbox">
+      <label>
+      <input type="search" v-model="req.q">
+      <span>cerca in</span>
+      <select v-model="req.method">
+        <option v-for="method in options.methods" :value="method">{{ method }}</option>
+      </select>
+      </label>
+      <label>
+        <span>Categorie (solo headlines)</span>
+        <select multiple v-model="req.categories">
+          <option></option>
+          <option v-for="cat in options.categories" :value="cat">{{ cat }}</option>
+        </select>
+      </label>
+      <label>
+        <span>Paesi (solo headlines)</span>
+        <select multiple v-model="req.countries">
+          <option></option>
+          <option v-for="country in options.countries" :value="country" >{{ country }}</option>
+        </select>
+      </label>
+      <label>
+        <span>Sorgenti</span>
+        <select multiple v-model="req.sources">
+          <option></option>
+          <option v-for="source in options.sources" :value="source.id">
+            {{ source.name }}</option>
+        </select>
+      </label>
+      <label>
+        <span>Lingue</span>
+        <select v-model="req.lang">
+          <option></option>
+          <option v-for="language in options.languages" :value="language">{{ language }}</option>
+        </select>
+      </label>
+      <button @click="getNews">Search</button>
+    </section>
+    <section id="infobox">
+      <div class="tags categories">
+        <span class="tag" v-for="cat in req.categories">{{cat}}</span>
+      </div>
+      <div class="tags countries">
+         <h2 v-if="req.countries>0" >Paesi: </h2>
+        <span class="tag" v-for="cou in req.countries">{{cou}}</span>
+      </div>
+      <div class="tags sources">
+        <h2 v-if="req.sources>0" >Sorgenti: </h2>
+        <span class="tag" v-for="source in req.sources">{{source}}</span>
+    </section>
+    <section id="resultsbox" v-if="req.done && articles!=null && articles.length > 0">
+      <article v-for="article in articles">
+        <h2>{{ article.title }}</h2>
+        <p>{{ article.description }}</p>
+        <a :href="article.url">Read more</a>
+        <pre>{{article}}</pre>
+      </article>
+    </section>
+    <div v-if="!req.done">Seleziona le opzioni e fai la tua ricerca</div>
+    <div v-if="req.done && (articles==null || (articles!=null && articles.length === 0))">
+      <p>Nessun risultato trovato con le tue opzioni per <strong>{{req.searched}}</strong>:-( </p>
+      <p>Prova con valori diversi :-) </p>
+    </div>
+  </div>
+  <script src="https://unpkg.com/petite-vue"></script>
+  <script src="newsapi.js"></script>
+</body>
+
+</html>
